@@ -305,6 +305,36 @@ describe('install --plan', () => {
         assert.deepEqual(plan.draft.harnesses, []);
     });
 
+    test('detects agy from .agent/ or GEMINI.md independently and renders its capabilities into .agent/skills', () => {
+        const geminiOnly = emptyGitRepo();
+        dirs.push(geminiOnly);
+        writeFileSync(join(geminiOnly, 'GEMINI.md'), '# Project rules\n');
+        assert.deepEqual(planOf(geminiOnly).detected.harnesses, ['agy']);
+
+        const agentDirOnly = emptyGitRepo();
+        dirs.push(agentDirOnly);
+        mkdirSync(join(agentDirOnly, '.agent'), { recursive: true });
+        assert.deepEqual(planOf(agentDirOnly).detected.harnesses, ['agy']);
+
+        // Both markers together deduplicate to a single `agy` entry.
+        writeFileSync(join(agentDirOnly, 'GEMINI.md'), '# Project rules\n');
+        const plan = planOf(agentDirOnly);
+        assert.deepEqual(plan.detected.harnesses, ['agy']);
+        assert.deepEqual(plan.draft.harnesses, ['agy']);
+
+        cycle(agentDirOnly, ['install', '--profile', 'standard', '-y']);
+        const doctrine = readFileSync(join(agentDirOnly, '.agent', 'skills', 'DOCTRINE.md'), 'utf8');
+        const intake = readFileSync(join(agentDirOnly, '.agent', 'skills', 'intake', 'SKILL.md'), 'utf8');
+        const unblock = readFileSync(join(agentDirOnly, '.agent', 'skills', 'unblock', 'SKILL.md'), 'utf8');
+        const review = readFileSync(join(agentDirOnly, '.agent', 'skills', 'review', 'SKILL.md'), 'utf8');
+        assert.match(doctrine, /Generated with \[Antigravity CLI\]\(https:\/\/antigravity\.google\)/);
+        assert.match(intake, /Shared rules in `\.agent\/skills\/DOCTRINE\.md`/);
+        assert.match(intake, /`ask_question`/);
+        assert.match(unblock, /`ask_question`/);
+        assert.match(review, /Run it in a fresh-context subagent/);
+        assert.match(cycle(agentDirOnly, ['check']), /clean/);
+    });
+
     test('non-interactive install requires an explicit harness before writing', () => {
         const dir = emptyGitRepo();
         dirs.push(dir);

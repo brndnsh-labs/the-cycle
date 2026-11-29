@@ -1,0 +1,37 @@
+// Antigravity CLI (`agy`) — Google Antigravity's terminal harness.
+//
+// Skills use the same open agent-skills format as the other harnesses (SKILL.md +
+// name/description frontmatter), so no new template machinery is needed. Verified
+// against a live `agy` session and Antigravity's built-in customization spec (2026-11):
+//   - discovery path: Antigravity discovers workspace customizations at `.agents/`,
+//     `.agent/`, `_agents/`, or `_agent/` walking up from cwd to the repo root (and
+//     globally at `~/.agents/skills` and `~/.gemini/config/`). `.agent/skills` is used
+//     here as the dedicated root to avoid colliding with the codex harness's
+//     `.agents/skills` root when a repo configures both. Note: if a repo configures
+//     both `codex` and `agy`, Antigravity scans both `.agents/skills` and
+//     `.agent/skills` — verify precedence in your active `agy` version if you rely on
+//     both trees simultaneously.
+//   - subagents: `invoke_subagent` (with `define_subagent`, `manage_subagents`, and
+//     `send_message`) spawns parallel background subagents with fresh context, matching
+//     what `/review`'s fresh-context reviewer and `/scout`'s parallel sweep use.
+//   - structured questions: `ask_question` presents single- or multi-select choices
+//     with a recommendation-first option and an auto-appended freeform "Other" escape
+//     hatch, available in normal sessions — functionally equivalent to
+//     `AskUserQuestion`.
+{
+  "name": "agy",
+  "display": "Antigravity CLI",
+
+  "root": ".agent/skills",
+  "skill_file": "SKILL.md",
+
+  "capabilities": {
+    "has_menus": true,
+    "has_subagents": true
+  },
+
+  "notes": {
+    "attribution": "🤖 Generated with [Antigravity CLI](https://antigravity.google)",
+    "ask": "`ask_question`"
+  }
+}

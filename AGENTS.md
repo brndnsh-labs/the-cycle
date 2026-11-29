@@ -6,8 +6,9 @@ Repository guidance for AI coding agents working on the-cycle.
 
 - Read `CLAUDE.md`. The historical filename remains, but its repository guidance applies to every
   supported harness.
-- Read the doctrine in your rendered harness tree: `.agents/skills/DOCTRINE.md` for Codex or
-  `.claude/skills/DOCTRINE.md` for Claude Code. Both trees are generated from the same templates.
+- Read the doctrine in your rendered harness tree: `.agent/skills/DOCTRINE.md` for Antigravity CLI,
+  `.agents/skills/DOCTRINE.md` for Codex, or `.claude/skills/DOCTRINE.md` for Claude Code. All
+  trees are generated from the same templates.
 - The normal local gates are `node bin/cycle.mjs lint`, `npm test`, and
   `node bin/cycle.mjs check`.
 - Tests create temporary git repositories and spawn child processes. If a restricted sandbox

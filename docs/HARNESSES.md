@@ -32,16 +32,16 @@ frontmatter and no `SKILL.md`). Nothing executable is rendered alongside the tre
 
 ## The `harness.*` field vocabulary
 
-| Field | Example (claude) | Example (codex) | Example (copilot) | Example (opencode) | Example (pi) | Purpose |
-| --- | --- | --- | --- | --- | --- | --- |
-| `harness.name` | `claude` | `codex` | `copilot` | `opencode` | `pi` | the config key |
-| `harness.display` | `Claude Code` | `Codex CLI` | `Copilot CLI` | `OpenCode` | `Pi` | human-readable, for prose |
-| `harness.root` | `.claude/skills` | `.agents/skills` | `.github/skills` | `.opencode/skills` | `.pi/skills` | where this tree's skills land |
-| `harness.doctrine_path` | `.claude/skills/DOCTRINE.md` | `.agents/skills/DOCTRINE.md` | `.github/skills/DOCTRINE.md` | `.opencode/skills/DOCTRINE.md` | `.pi/skills/DOCTRINE.md` | computed (`root/DOCTRINE.md`) — every skill's "Shared rules in `…`" line |
-| `harness.has_menus` | `true` | `false` | `true` | `true` | `false` | a structured choice tool is callable in normal skill execution |
-| `harness.has_subagents` | `true` | `true` | `true` | `true` | `false` | a native parallel-subagent spawn tool exists |
-| `harness.attribution` | `🤖 Generated with [Claude Code](…)` | `🤖 Generated with [Codex CLI](…)` | `🤖 Generated with [Copilot CLI](…)` | `🤖 Generated with [OpenCode](…)` | `🤖 Generated with [Pi](…)` | the §6 PR-body trailer |
-| `harness.ask` | `` `AskUserQuestion` `` | `plain chat` | `` `ask_user` `` | `` `question` `` | `plain chat` | how a workflow asks a discrete question |
+| Field | Example (claude) | Example (codex) | Example (copilot) | Example (opencode) | Example (pi) | Example (agy) | Purpose |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `harness.name` | `claude` | `codex` | `copilot` | `opencode` | `pi` | `agy` | the config key |
+| `harness.display` | `Claude Code` | `Codex CLI` | `Copilot CLI` | `OpenCode` | `Pi` | `Antigravity CLI` | human-readable, for prose |
+| `harness.root` | `.claude/skills` | `.agents/skills` | `.github/skills` | `.opencode/skills` | `.pi/skills` | `.agent/skills` | where this tree's skills land |
+| `harness.doctrine_path` | `.claude/skills/DOCTRINE.md` | `.agents/skills/DOCTRINE.md` | `.github/skills/DOCTRINE.md` | `.opencode/skills/DOCTRINE.md` | `.pi/skills/DOCTRINE.md` | `.agent/skills/DOCTRINE.md` | computed (`root/DOCTRINE.md`) — every skill's "Shared rules in `…`" line |
+| `harness.has_menus` | `true` | `false` | `true` | `true` | `false` | `true` | a structured choice tool is callable in normal skill execution |
+| `harness.has_subagents` | `true` | `true` | `true` | `true` | `false` | `true` | a native parallel-subagent spawn tool exists |
+| `harness.attribution` | `🤖 Generated with [Claude Code](…)` | `🤖 Generated with [Codex CLI](…)` | `🤖 Generated with [Copilot CLI](…)` | `🤖 Generated with [OpenCode](…)` | `🤖 Generated with [Pi](…)` | `🤖 Generated with [Antigravity CLI](…)` | the §6 PR-body trailer |
+| `harness.ask` | `` `AskUserQuestion` `` | `plain chat` | `` `ask_user` `` | `` `question` `` | `plain chat` | `` `ask_question` `` | how a workflow asks a discrete question |
 
 `doctrine_path` is computed by the engine (`buildHarnessContext` in `bin/cycle.mjs`) from `root` —
 it isn't a field a harness file declares. Everything else comes straight from the `.jsonc` file.
@@ -53,17 +53,17 @@ them via `{{#if harness.…}}` / `{{#unless harness.…}}` — and `cycle lint`'
 the build if a template branches on a field the engine never populates (a typo inside a block is
 otherwise silently falsy, not a hard error — see `bin/lint.mjs`):
 
-| | Claude Code | Codex CLI | Copilot CLI | OpenCode | Pi |
-| --- | --- | --- | --- | --- | --- |
-| `has_menus` | `true` — `AskUserQuestion` | `false` — `request_user_input` is Plan-mode only | `true` — `ask_user` | `true` — `question` | `false` — `ask_question` exists but its shape is unconfirmed |
-| `has_subagents` | `true` — the Agent tool | `true` — subagents, GA 2026-03-14 | `true` — the `task` tool / `/fleet` | `true` — the `task` tool | `false` — none by design |
+| | Claude Code | Codex CLI | Copilot CLI | OpenCode | Pi | Antigravity CLI |
+| --- | --- | --- | --- | --- | --- | --- |
+| `has_menus` | `true` — `AskUserQuestion` | `false` — `request_user_input` is Plan-mode only | `true` — `ask_user` | `true` — `question` | `false` — `ask_question` exists but its shape is unconfirmed | `true` — `ask_question` |
+| `has_subagents` | `true` — the Agent tool | `true` — subagents, GA 2026-03-14 | `true` — the `task` tool / `/fleet` | `true` — the `task` tool | `false` — none by design | `true` — `invoke_subagent` |
 
-All five harnesses support the same open agent-skills format. Codex's structured question tool is
+All six harnesses support the same open agent-skills format. Codex's structured question tool is
 mode-scoped, so ordinary skill execution takes the direct-chat menu fallback there; Pi doesn't
 document its `ask_question` tool's shape well enough to assume it's multi-choice, so it gets the
-same conservative fallback. Claude Code, Copilot CLI, and OpenCode all expose a confirmed
-structured-choice tool in normal sessions. Pi also has no subagent mechanism at all, by explicit
-design choice — every other harness here does. The `{{#unless harness.has_menus}}` /
+same conservative fallback. Claude Code, Copilot CLI, OpenCode, and Antigravity CLI all expose a
+confirmed structured-choice tool in normal sessions. Pi also has no subagent mechanism at all, by
+explicit design choice — every other harness here does. The `{{#unless harness.has_menus}}` /
 `{{#unless harness.has_subagents}}` branches are real shipped behavior for both Codex and Pi, not
 just a speculative extension seam.
 
@@ -90,6 +90,12 @@ finds the skills at all, and that failure is silent (no error, just nothing to i
   against `github.com/badlogic/pi-mono`'s coding-agent README (2026-08). Pi also discovers
   `.agents/skills` the same way — `.pi/skills` is used here to avoid colliding with the codex
   harness's root.
+- **Antigravity CLI** — `.agent/skills/<name>/SKILL.md`, walking from cwd up to the repository
+  root, confirmed against Antigravity's built-in customization spec (`agy-customizations`) and a
+  live `agy` session (2026-11). Antigravity also discovers `.agents/skills` (plus `_agents/skills`
+  and `_agent/skills`) and global `~/.agents/skills` — `.agent/skills` is used here to avoid
+  colliding with the codex harness's `.agents/skills` root. If a repository configures both `codex`
+  and `agy`, note that Antigravity scans both directories.
 
 Before adding a harness, re-verify its current discovery path against that tool's own docs at
 implementation time — these move, and a stale path here is worse than no harness at all.

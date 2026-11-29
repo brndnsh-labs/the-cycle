@@ -24,13 +24,13 @@ test('the packed artifact contains only the supported product surface and can re
         const files = metadata.files.map((entry) => entry.path);
         for (const expected of [
             'bin/cycle.mjs', 'templates/DOCTRINE.md.tmpl', 'backends/github.jsonc',
-            'harnesses/codex.jsonc', 'profiles/lean.jsonc', 'skills/cycle-setup/SKILL.md',
-            'docs/RELEASING.md',
+            'harnesses/agy.jsonc', 'harnesses/codex.jsonc', 'profiles/lean.jsonc',
+            'skills/cycle-setup/SKILL.md', 'docs/RELEASING.md',
         ]) {
             assert.ok(files.includes(expected), `packed artifact omitted ${expected}`);
         }
         for (const excluded of [
-            '.cycle/', '.claude/', '.agents/', '.github/', 'test/', 'AGENTS.md', 'CLAUDE.md',
+            '.cycle/', '.claude/', '.agents/', '.agent/', '.github/', 'test/', 'AGENTS.md', 'CLAUDE.md',
         ]) {
             assert.ok(!files.some((path) => path.startsWith(excluded)), `packed artifact leaked ${excluded}`);
         }
@@ -85,7 +85,7 @@ test('the packed artifact contains only the supported product surface and can re
         assert.match(installOutput, /git pull --ff-only on main updates these symlinks/);
         assert.ok(existsSync(join(home, '.claude', 'skills', 'cycle-setup', 'SKILL.md')));
         assert.ok(existsSync(join(home, '.agents', 'skills', 'cycle-setup', 'SKILL.md')));
-        for (const projectOnlyRoot of ['.github', '.opencode', '.pi']) {
+        for (const projectOnlyRoot of ['.agent', '.github', '.opencode', '.pi']) {
             assert.equal(
                 existsSync(join(home, projectOnlyRoot)),
                 false,

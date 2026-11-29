@@ -1,5 +1,5 @@
 {
-  "upstream": "572f9a6-dirty",
+  "upstream": "667639e-dirty",
   "files": {
     ".claude/skills/DOCTRINE.md": "5d1e0c3742d4",
     ".claude/skills/cycle/SKILL.md": "d29b389df912",
@@ -16,6 +16,14 @@
     ".agents/skills/next/SKILL.md": "2fb4cbd7930f",
     ".agents/skills/scout/SKILL.md": "c0b4f3ea99db",
     ".agents/skills/wrap-up/SKILL.md": "06abc65ed548",
-    ".agents/skills/dep-update/SKILL.md": "c73cbe9b9348"
+    ".agents/skills/dep-update/SKILL.md": "c73cbe9b9348",
+    ".agent/skills/DOCTRINE.md": "085780d55cdf",
+    ".agent/skills/cycle/SKILL.md": "c7e4702cdd09",
+    ".agent/skills/intake/SKILL.md": "77682dddbf64",
+    ".agent/skills/review/SKILL.md": "4031aea76923",
+    ".agent/skills/next/SKILL.md": "00d98e02957b",
+    ".agent/skills/scout/SKILL.md": "30bd0bbf33d3",
+    ".agent/skills/wrap-up/SKILL.md": "06abc65ed548",
+    ".agent/skills/dep-update/SKILL.md": "f56c64fccee6"
   }
 }

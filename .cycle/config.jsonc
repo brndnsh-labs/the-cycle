@@ -10,8 +10,8 @@
   },
   "profile": "lean",
   "backend": "github",
-  // Dogfood both supported render targets so their dialects cannot drift unnoticed.
-  "harnesses": ["claude", "codex"],
+  // Dogfood our active render targets so their dialects cannot drift unnoticed.
+  "harnesses": ["claude", "codex", "agy"],
   // the-cycle is PUBLIC, so a Free org can branch-protect it, and `main` requires the
   // `gates` context — so `gh pr merge --auto` genuinely waits instead of firing on the
   // spot. Enabled on the repo 2026-08-07 alongside `delete_branch_on_merge` (which is
