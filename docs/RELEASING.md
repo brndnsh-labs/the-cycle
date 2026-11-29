@@ -21,7 +21,7 @@ npm pack --dry-run --json
 
 Inspect the dry-run file list. It must include the CLI, templates, harness definitions, profiles,
 backends, setup skills, and documentation. It must not include this repository's `.cycle/`,
-rendered `.claude/` or `.agents/` trees, tests, or CI configuration. The automated package test
+rendered `.claude/`, `.agents/`, or `.agent/` trees, tests, or CI configuration. The automated package test
 checks the same boundary and exercises the packed artifact.
 
 ## Publish gate

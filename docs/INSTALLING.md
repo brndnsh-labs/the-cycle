@@ -144,8 +144,8 @@ Next, run every non-empty gate configured in `.cycle/config.jsonc`, then finish 
 
 ```sh
 cycle check
-git status --short -- .cycle .claude/skills .agents/skills .github/skills .opencode/skills .pi/skills
-git diff -- .cycle .claude/skills .agents/skills .github/skills .opencode/skills .pi/skills
+git status --short -- .cycle .claude/skills .agents/skills .agent/skills .github/skills .opencode/skills .pi/skills
+git diff -- .cycle .claude/skills .agents/skills .agent/skills .github/skills .opencode/skills .pi/skills
 ```
 
 Review the exact changed setup paths, stage only those paths, and commit config, state, overlays,

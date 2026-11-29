@@ -17,11 +17,11 @@ with no module resolution games.
 
 ## This repo dogfoods itself
 
-**`.claude/skills/**` and `.agents/skills/**` in this checkout are *rendered output*, not hand-written.** the-cycle installs
+**`.claude/skills/**`, `.agents/skills/**`, and `.agent/skills/**` in this checkout are *rendered output*, not hand-written.** the-cycle installs
 its own pipeline into itself (`.cycle/config.jsonc`, profile `lean`, backend `github`) to manage its
 own backlog — issues in `brndnsh-labs/the-cycle`, routed by `status:*` labels, which also makes this repo
 the live proof that the `github` backend works.
-Every file under either harness skill tree carries a provenance comment and must never be hand-edited
+Every file under each harness skill tree carries a provenance comment and must never be hand-edited
 — `cycle check` will flag it as drifted.
 
 - To change pipeline **behavior/procedure**: edit `templates/DOCTRINE.md.tmpl` or

@@ -12,7 +12,7 @@ set -euo pipefail
 CYCLE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BIN_DIR="$HOME/.local/bin"
 # These two personal roots cover every supported harness: Claude Code uses its
-# native root, while Codex, Copilot CLI, OpenCode, and Pi discover ~/.agents/skills.
+# native root, while Codex, Copilot CLI, OpenCode, Pi, and Antigravity CLI discover ~/.agents/skills.
 SKILL_DIRS=("$HOME/.claude/skills" "$HOME/.agents/skills")
 PATH_LINE='export PATH="$HOME/.local/bin:$PATH"'
 

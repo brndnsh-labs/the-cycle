@@ -2,8 +2,8 @@
 
 The repository dogfoods its own generated pipeline. Pipeline prose and bindings belong in
 templates, config, overlays, backend definitions, or harness definitions; CLI, evaluator, tests,
-and documentation stay in their corresponding source directories. `.claude/skills/**` and
-`.agents/skills/**` are rendered output and must not be hand-edited.
+and documentation stay in their corresponding source directories. `.claude/skills/**`,
+`.agents/skills/**`, and `.agent/skills/**` are rendered output and must not be hand-edited.
 
 See [`CLAUDE.md`](../CLAUDE.md) for the detailed cross-harness repository guidance and
 [`AUTHORING.md`](AUTHORING.md) for template and overlay rules.

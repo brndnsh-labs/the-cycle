@@ -1081,13 +1081,16 @@ export function detect(root) {
     out.backend = 'github';
 
     // A repo can already show which AI harness(es) it runs — a .claude/ tree, an
-    // AGENTS.md or .agents/ tree (Codex), a .github/skills convention (Copilot CLI).
+    // AGENTS.md or .agents/ tree (Codex), a .github/skills convention (Copilot CLI),
+    // or a .agent/ tree / GEMINI.md (Antigravity CLI).
     // A guess worth confirming, like everything else here — not proof of intent.
     const harnessSignals = [
         ['.claude', 'claude'],
         ['AGENTS.md', 'codex'],
         ['.agents', 'codex'],
         [join('.github', 'skills'), 'copilot'],
+        ['.agent', 'agy'],
+        ['GEMINI.md', 'agy'],
     ];
     const harnesses = [...new Set(
         harnessSignals.filter(([marker]) => repoHas(marker)).map(([, h]) => h),
@@ -1506,7 +1509,7 @@ function cmdPlan(root, values) {
             {
                 path: 'harnesses',
                 asks: 'Which AI coding harnesses should this pipeline render into?',
-                why: 'Each configured harness gets its own complete, independent skill tree — same doctrine, same procedure, only the discovery root and harness-conditional prose differ. Detect what the repo already runs: a .claude/ tree suggests Claude Code, AGENTS.md or a .agents/ tree suggests Codex, a .github/ convention suggests Copilot CLI. Multiple can be configured together.',
+                why: 'Each configured harness gets its own complete, independent skill tree — same doctrine, same procedure, only the discovery root and harness-conditional prose differ. Detect what the repo already runs: a .claude/ tree suggests Claude Code, AGENTS.md or a .agents/ tree suggests Codex, a .github/ convention suggests Copilot CLI, and a .agent/ tree or GEMINI.md suggests Antigravity CLI. Multiple can be configured together.',
                 options: harnesses,
                 default: cfg.harnesses,
             },

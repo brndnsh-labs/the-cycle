@@ -58,9 +58,10 @@ to prevent.
   (`standard` adds `/unblock`). Deploy and dependency skills follow the config, not the profile.
 - **Harnesses** — which AI coding tool(s) actually run here. Detect before asking: a `.claude/`
   tree means Claude Code, `AGENTS.md` or a `.agents/` tree means Codex CLI, a `.github/` skills
-  convention means Copilot CLI. More than one can be configured together — each gets its own
-  complete, independent skill tree. Default to what's detected; ask only when nothing points at
-  an answer. `cycle install --plan` lists the full registry as `options`.
+  convention means Copilot CLI, and a `.agent/` tree or `GEMINI.md` means Antigravity CLI. More
+  than one can be configured together — each gets its own complete, independent skill tree. Default
+  to what's detected; ask only when nothing points at an answer. `cycle install --plan` lists the
+  full registry as `options`.
 
 ## 2. Ask only what reading can't settle
 

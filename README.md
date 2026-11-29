@@ -1,7 +1,7 @@
 # the-cycle
 
-One work pipeline for your AI coding agents — Claude Code, Codex CLI, Copilot CLI, OpenCode, and
-Pi — kept in sync across every repo that uses it.
+One work pipeline for your AI coding agents — Claude Code, Codex CLI, Copilot CLI, OpenCode, Pi,
+and Antigravity CLI — kept in sync across every repo that uses it.
 
 `the-cycle` renders a small set of skills — `/intake` to shape work, `/cycle` to build and ship it,
 `/review` for an independent check, and a thin maintenance layer — into any repository, adapted to
@@ -83,11 +83,11 @@ complete vocabulary and its required semantics are documented in [Backends](docs
 
 The configured harnesses each receive a complete, independent skill tree.
 
-| | Claude Code | Codex CLI | Copilot CLI | OpenCode | Pi |
-| --- | --- | --- | --- | --- | --- |
-| skills discovered at | `.claude/skills/<name>/SKILL.md` | `.agents/skills/<name>/SKILL.md` | `.github/skills/<name>/SKILL.md` | `.opencode/skills/<name>/SKILL.md` | `.pi/skills/<name>/SKILL.md` |
-| structured questions | `AskUserQuestion` | direct chat | `ask_user` | `question` | plain chat |
-| parallel subagents | Agent tool | subagents | task tool | task tool | none by design |
+| | Claude Code | Codex CLI | Copilot CLI | OpenCode | Pi | Antigravity CLI |
+| --- | --- | --- | --- | --- | --- | --- |
+| skills discovered at | `.claude/skills/<name>/SKILL.md` | `.agents/skills/<name>/SKILL.md` | `.github/skills/<name>/SKILL.md` | `.opencode/skills/<name>/SKILL.md` | `.pi/skills/<name>/SKILL.md` | `.agent/skills/<name>/SKILL.md` |
+| structured questions | `AskUserQuestion` | direct chat | `ask_user` | `question` | plain chat | `ask_question` |
+| parallel subagents | Agent tool | subagents | task tool | task tool | none by design | `invoke_subagent` |
 
 See [Harnesses](docs/HARNESSES.md) for the capability contract and instructions for adding a
 harness.
