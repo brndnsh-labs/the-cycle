@@ -34,7 +34,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
       - run: npm test
@@ -43,7 +43,7 @@ jobs:
       # repo's own copy — the drift the tool exists to catch, caught on itself.
       - run: node bin/cycle.mjs check
       # Exercise the exact declared floor, not merely the latest 20.x release.
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '20.0.0'
       - run: npm test
