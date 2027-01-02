@@ -5,7 +5,7 @@ templates, config, overlays, backend definitions, or harness definitions; CLI, e
 and documentation stay in their corresponding source directories. `.claude/skills/**`,
 `.agents/skills/**`, and `.agent/skills/**` are rendered output and must not be hand-edited.
 
-See [`CLAUDE.md`](../CLAUDE.md) for the detailed cross-harness repository guidance and
+See [`AGENTS.md`](../AGENTS.md) for the detailed cross-harness repository guidance and
 [`AUTHORING.md`](AUTHORING.md) for template and overlay rules.
 
 ## Local gates
