@@ -104,8 +104,7 @@ literals are noise that never gets reused. `/fewer-permission-prompts` exists to
 
 ## Scoped agent instruction files
 
-Invariants that only matter inside one directory belong in the harness's scoped instruction file
-(`AGENTS.md` for Codex or `CLAUDE.md` for Claude Code) *in that directory*, not in the global memory
+Invariants that only matter inside one directory belong in `AGENTS.md` *in that directory*, not in the global memory
 index — the index loads wholesale every session, so every line is a tax paid forever, while a
 scoped file costs nothing until someone opens that directory.
 

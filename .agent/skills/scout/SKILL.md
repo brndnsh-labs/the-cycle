@@ -2,7 +2,7 @@
 name: scout
 description: Find the-cycle's next work in the code itself — sweep read-only across security · performance · hygiene · context · a11y lenses, verify every finding against the real code, dedupe, and file the few worth keeping as actionable issues with the fix drafted. Finds and files; never fixes. Usage `/scout` (all lenses, tightly capped) or `/scout <lens>` (one lens, deeper).
 ---
-<!-- cycle:rendered template=skills/scout.md.tmpl hash=30bd0bbf33d3 — managed by the-cycle; edit the template, not this file -->
+<!-- cycle:rendered template=skills/scout.md.tmpl hash=37fa834940ea — managed by the-cycle; edit the template, not this file -->
 
 # /scout — find work the code is hiding
 
@@ -20,7 +20,7 @@ Sweep all lenses in parallel read-only agents by default; a named lens gets one 
 - **`security`** — trust boundaries, secrets, authn/authz, dependency CVEs.
 - **`performance`** — payload weight, render cost, queries and indexes, polling, needless work.
 - **`hygiene`** — type-safety erosion, dead code, drift between near-duplicate modules.
-- **`context`** — do `CLAUDE.md`, the docs, and comments still describe the code? Each finding names
+- **`context`** — do `AGENTS.md`, the docs, and comments still describe the code? Each finding names
   the wrong inference a cold reader would draw *and* the artifact that should fix it.
 - **`a11y`** — semantics, focus, touch targets, reduced motion, meaning carried by color alone.
 
